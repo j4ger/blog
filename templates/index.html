@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="prose-col">
+  <h1 class="hero-title">{{ section.title }}</h1>
+  <div class="hero-sub">
+    {{ section.content | safe }}
+  </div>
+
+  {% set writing = get_section(path="writing/_index.md") %}
+  {% set notes = get_section(path="notes/_index.md") %}
+  {% set all_posts = writing.pages | concat(with=notes.pages) | sort(attribute="date") | reverse %}
+
+  <div class="section-kicker">
+    <span>Recent Writing &amp; Notes</span>
+    <a href="{{ get_url(path='@/writing/_index.md') }}">All posts →</a>
+  </div>
+
+  <ul class="post-list">
+    {% for post in all_posts | slice(end=6) %}
+    <li>
+      <a class="post-row" href="{{ post.permalink }}">
+        <span class="post-row-left">
+          <span class="post-title">{{ post.title }}</span>
+          {% if post.extra.kind is defined %}
+          <span class="post-badge">{{ post.extra.kind }}</span>
+          {% endif %}
+        </span>
+        <span class="post-meta">{{ post.date | date(format="%b %d") }} · {{ post.reading_time }} min</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock content %}

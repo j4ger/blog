@@ -1,0 +1,12 @@
+/*
+ * Modular Bilingual Font Stack (EN + Simplified Chinese)
+ * - Headings: Newsreader + Noto Serif SC
+ * - Body:     Inter + Noto Sans SC
+ * - Code:     Maple Mono CN (2:1 CJK/Latin alignment)
+ *
+ * To self-host on Cloudflare R2 (media.j4ger.dev/fonts/) later using cn-font-split,
+ * simply replace the @import URLs below with your R2 stylesheet URLs.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap");
+@import url("https://fontsapi.zeoseven.com/442/main/result.css");

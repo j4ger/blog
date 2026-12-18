@@ -1,0 +1,17 @@
+<figure class="amx-figure">
+  <div class="amx-frame">
+    <amx-player
+      src="{{ src }}"
+      {% if title is defined %}title="{{ title }}"{% endif %}
+      {% if aspect is defined %}aspect="{{ aspect }}"{% endif %}
+      {% if initial_time is defined %}initial-time="{{ initial_time }}"{% endif %}
+      {% if lang is defined %}lang="{{ lang }}"{% endif %}
+      {% if controls is not defined or controls %}controls{% endif %}
+      {% if presentation is defined and presentation %}presentation{% endif %}
+      {% if eager is defined and eager %}eager{% endif %}
+    ></amx-player>
+  </div>
+  {% if caption is defined and caption != "" %}
+  <figcaption class="media-caption">{{ caption }}</figcaption>
+  {% endif %}
+</figure>

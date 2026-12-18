@@ -1,0 +1,16 @@
+{%- set is_local = config.base_url is starting_with("http://127.0.0.1") or config.base_url is starting_with("http://localhost") -%}
+{%- if is_local -%}
+  {%- set url = "/_media/" ~ path -%}
+{%- else -%}
+  {%- set url = config.extra.media_base_url ~ "/" ~ path -%}
+{%- endif -%}
+<figure class="media-figure">
+  {% if path is ending_with(".mp4") or path is ending_with(".webm") or path is ending_with(".mov") %}
+  <video src="{{ url }}" controls playsinline preload="metadata"{% if poster is defined %} poster="{{ poster }}"{% endif %}></video>
+  {% else %}
+  <img src="{{ url }}" alt="{{ alt | default(value=caption | default(value='')) }}" loading="lazy" decoding="async" />
+  {% endif %}
+  {% if caption is defined and caption != "" %}
+  <figcaption class="media-caption">{{ caption }}</figcaption>
+  {% endif %}
+</figure>

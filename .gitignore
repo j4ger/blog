@@ -1,0 +1,6 @@
+public/
+zola
+zola-v*.tar.gz
+.direnv/
+.DS_Store
+static/_media

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Notes · {{ config.title }}{% endblock title %}
+
+{% block content %}
+<div class="prose-col">
+  <h1 class="hero-title">{{ section.title }}</h1>
+  {% if section.description %}
+  <p class="hero-sub">{{ section.description }}</p>
+  {% endif %}
+
+  {% for year, posts in section.pages | group_by(attribute="year") %}
+  <section class="year-block">
+    <div class="year-head-survey">
+      <span class="yr-left">
+        <span class="yr-diamond" aria-hidden="true"></span>
+        <span class="yr-num">{{ year }}</span>
+      </span>
+      <span class="yr-count">{% if posts | length < 10 %}0{% endif %}{{ posts | length }}</span>
+    </div>
+    <ul class="post-list">
+      {% for post in posts %}
+      <li>
+        <a class="post-row" href="{{ post.permalink }}">
+          <span class="post-row-left">
+            <span class="post-title">{{ post.title }}</span>
+            {% if post.extra.kind is defined %}
+            <span class="post-badge">{{ post.extra.kind }}</span>
+            {% endif %}
+          </span>
+          <span class="post-meta">{{ post.date | date(format="%b %d") }} · {{ post.reading_time }} min</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock content %}

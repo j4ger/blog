@@ -1,0 +1,4 @@
+[lfs]
+  # Skip downloading heavy media binaries during Cloudflare Pages/Workers builds.
+  # Local authoring uses `just lfs-pull` (or `git lfs pull -I "media/**"`).
+  fetchexclude = *

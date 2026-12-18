@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}" />
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} Feed" href="{{ get_url(path='atom.xml') }}" />
+
+  <!-- Zero-FOUC system-default theme init -->
+  <script>
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem("j4-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{{ get_url(path='css/fonts.css') }}" />
+  <link rel="stylesheet" href="{{ get_url(path='css/main.css') }}" />
+
+  {% if page is defined and page.extra.math is defined and page.extra.math %}
+  <!-- Opt-in AsciiMath via MathJax (custom delimiters avoid colliding with Markdown inline code) -->
+  <script>
+    window.MathJax = {
+      loader: { load: ["input/asciimath", "output/chtml"] },
+      asciimath: {
+        delimiters: [["@@", "@@"], ["$$", "$$"]]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/startup.js"></script>
+  {% endif %}
+
+  {% if page is defined and page.extra.animatix is defined and page.extra.animatix %}
+  <!-- Opt-in Animatix Web SDK (<amx-player>) -->
+  <link rel="modulepreload" href="{{ config.extra.animatix_sdk_url }}" />
+  <script type="module" src="{{ config.extra.animatix_sdk_url }}"></script>
+  {% endif %}
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"{% if page is defined %} data-topo-slug="{{ page.slug }}"{% endif %}></canvas>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand-link" href="{{ config.base_url }}" aria-label="Home">
+        <!-- Minimal geometric j4 monogram (swap anytime with a custom logo) -->
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 22.5C10.5 22.5 12 21 12 18V10" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="12" cy="6.2" r="1.45" fill="var(--accent)"/>
+          <path d="M23.5 22.5V10.5L16.5 18.5H25.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        {% set cur = current_path | default(value="/") %}
+        <a class="nav-link{% if cur is starting_with('/writing') %} active{% endif %}" href="{{ get_url(path='@/writing/_index.md') }}">Writing</a>
+        <a class="nav-link{% if cur is starting_with('/notes') %} active{% endif %}" href="{{ get_url(path='@/notes/_index.md') }}">Notes</a>
+        <a class="nav-link{% if cur is starting_with('/about') %} active{% endif %}" href="{{ get_url(path='@/about/_index.md') }}">About</a>
+
+        <button class="icon-btn" id="search-trigger" type="button" aria-label="Search posts" title="Search (⌘K / Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-wrap{% block main_class %}{% endblock main_class %}">
+      {% block content %}{% endblock content %}
+    </main>
+
+    <footer class="site-footer">
+      <span>© {{ now() | date(format="%Y") }} {{ config.extra.author }}</span>
+      <div class="footer-links">
+        <a href="{{ get_url(path='atom.xml') }}">Atom</a>
+        {% if config.extra.github %}
+        <a href="{{ config.extra.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {% endif %}
+      </div>
+    </footer>
+  </div>
+
+  <!-- Image Click-to-Zoom Lightbox -->
+  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Zoomed image">
+    <img id="lightbox-img" src="" alt="" />
+  </dialog>
+
+  <!-- Lazy Cmd+K Search Modal -->
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search">
+    <div class="search-head">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" id="search-input" type="search" placeholder="Search posts &amp; notes (EN / 中文)..." autocomplete="off" />
+      <span class="kbd-hint">ESC</span>
+    </div>
+    <ul class="search-results" id="search-results"></ul>
+  </dialog>
+
+  <script defer src="{{ get_url(path='js/topo.js') }}"></script>
+  <script defer src="{{ get_url(path='js/site.js') }}"></script>
+</body>
+</html>
