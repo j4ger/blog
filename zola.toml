@@ -1,16 +1,38 @@
-# The URL the site will be built for
 base_url = "https://j4ger.dev"
+title = "j4ger"
+description = "Systems, embedded, graphics tinkering, and engineering notes."
+default_language = "en"
 
-# Whether to automatically compile all Sass files in the sass directory
 compile_sass = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
 
-# Whether to build a search index to be used later on by a JavaScript library
-build_search_index = false
+build_search_index = true
+
+[search]
+include_title = true
+include_description = true
+include_path = true
+include_content = true
+index_format = "elasticlunr_json"
 
 [markdown]
+smart_punctuation = true
+external_links_target_blank = true
+external_links_no_referrer = true
 
 [markdown.highlighting]
 theme = "catppuccin-mocha"
 
 [extra]
-# Put all your custom variables here
+author = "j4ger"
+media_base_url = "https://media.j4ger.dev"
+animatix_sdk_url = "https://amx.j4ger.dev/runtime/amx-player.js"
+github = "https://github.com/j4ger"
+
+[extra.giscus]
+enabled = false
+repo = "j4ger/blog"
+repo_id = ""
+category = "Announcements"
+category_id = ""

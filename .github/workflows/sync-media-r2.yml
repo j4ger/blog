@@ -1,0 +1,57 @@
+name: Sync Media to Cloudflare R2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "media/**"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-media-r2
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cache Git LFS objects
+        uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ runner.os }}-${{ hashFiles('.gitattributes', 'media/**') }}
+          restore-keys: |
+            lfs-${{ runner.os }}-
+
+      - name: Checkout repository with LFS
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Pull media LFS objects
+        run: git lfs pull -I "media/**"
+
+      - name: Setup rclone
+        uses: AnimMouse/setup-rclone@v1
+
+      - name: Sync media/ to Cloudflare R2
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_ACL: private
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          if [ -d media ] && [ -n "$(find media -type f ! -name '.gitkeep')" ]; then
+            rclone copy ./media "r2:${R2_BUCKET}" \
+              --exclude ".gitkeep" \
+              --header-upload "Cache-Control: public, max-age=31536000, immutable" \
+              --fast-list \
+              --transfers 8 \
+              --stats-one-line \
+              -v
+          else
+            echo "No media files to sync."
+          fi

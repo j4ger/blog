@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block main_class %}{% if page.toc | length > 0 %} article-mode{% endif %}{% endblock main_class %}
+
+{% block content %}
+{% set has_toc = page.toc | length > 0 %}
+<div class="article-grid{% if has_toc %} with-toc{% endif %}">
+  {% if has_toc %}
+  <aside class="toc-aside" aria-label="Table of contents">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list">
+      {% for h1 in page.toc %}
+      <li>
+        <a class="toc-link" href="#{{ h1.id }}">{{ h1.title }}</a>
+        {% if h1.children | length > 0 %}
+        <ul class="toc-list" style="margin-top:5px">
+          {% for h2 in h1.children %}
+          <li><a class="toc-link toc-sub" href="#{{ h2.id }}">{{ h2.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+
+  <article class="prose-col">
+    {% set back_href = get_url(path='@/writing/_index.md') %}
+    {% if page.ancestors is containing("notes/_index.md") %}
+      {% set back_href = get_url(path='@/notes/_index.md') %}
+    {% endif %}
+    <a class="back-link" href="{{ back_href }}">← cd ..</a>
+
+    <header class="article-header">
+      <h1 class="article-title">{{ page.title }}</h1>
+      <div class="article-meta-row">
+        <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%b %d, %Y") }}</time>
+        <span>·</span>
+        <span>{{ page.reading_time }} min read</span>
+        {% if page.extra.kind is defined %}
+        <span class="post-badge accent">{{ page.extra.kind }}</span>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="article-body">
+      {{ page.content | safe }}
+    </div>
+
+    {% if page.lower or page.higher %}
+    <nav class="article-nav" aria-label="Post navigation">
+      <div>
+        {% if page.lower %}
+        <a class="article-nav-card" href="{{ page.lower.permalink }}">
+          <span class="article-nav-label">← Older</span>
+          <span class="article-nav-title">{{ page.lower.title }}</span>
+        </a>
+        {% endif %}
+      </div>
+      <div>
+        {% if page.higher %}
+        <a class="article-nav-card" href="{{ page.higher.permalink }}" style="text-align:right">
+          <span class="article-nav-label">Newer →</span>
+          <span class="article-nav-title">{{ page.higher.title }}</span>
+        </a>
+        {% endif %}
+      </div>
+    </nav>
+    {% endif %}
+
+    {% if config.extra.giscus.enabled and config.extra.giscus.repo_id != "" %}
+    <section class="comments-wrap" aria-label="Comments">
+      <script src="https://giscus.app/client.js"
+        data-repo="{{ config.extra.giscus.repo }}"
+        data-repo-id="{{ config.extra.giscus.repo_id }}"
+        data-category="{{ config.extra.giscus.category }}"
+        data-category-id="{{ config.extra.giscus.category_id }}"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </section>
+    {% endif %}
+  </article>
+</div>
+{% endblock content %}
