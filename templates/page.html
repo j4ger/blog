@@ -72,15 +72,15 @@
     {% endif %}
 
     {% if config.extra.giscus.enabled and config.extra.giscus.repo_id != "" %}
-    {% set default_giscus_term = page.path | trim_start_matches(pat="/zh") %}
+    {% set default_giscus_term = page.path | trim_start_matches(pat="/zh") | trim_matches(pat="/") %}
     <section class="comments-wrap" aria-label="Comments">
       <script src="https://giscus.app/client.js"
-        data-repo="{{ config.extra.giscus.repo }}"
+        data-repo="{{ config.extra.giscus.repo | safe }}"
         data-repo-id="{{ config.extra.giscus.repo_id }}"
         data-category="{{ config.extra.giscus.category }}"
         data-category-id="{{ config.extra.giscus.category_id }}"
         data-mapping="specific"
-        data-term="{{ page.extra.giscus_term | default(value=default_giscus_term) }}"
+        data-term="{{ page.extra.giscus_term | default(value=default_giscus_term) | safe }}"
         data-strict="1"
         data-reactions-enabled="1"
         data-emit-metadata="0"
