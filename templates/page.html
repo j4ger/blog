@@ -72,7 +72,7 @@
     {% endif %}
 
     {% if config.extra.giscus.enabled and config.extra.giscus.repo_id != "" %}
-    {% set default_giscus_term = page.path | trim_start_matches(pat="/zh") | trim_matches(pat="/") %}
+    {% set default_giscus_term = page.path | trim_start_matches(pat="/zh") | trim_start_matches(pat="/") | trim_end_matches(pat="/") %}
     <section class="comments-wrap" aria-label="Comments">
       <script src="https://giscus.app/client.js"
         data-repo="{{ config.extra.giscus.repo | safe }}"
