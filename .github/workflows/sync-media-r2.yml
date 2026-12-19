@@ -31,7 +31,7 @@ jobs:
       - name: Pull media LFS objects
         run: |
           git lfs install --local
-          git lfs pull -I "media/**"
+          git lfs pull -I "media" -X ""
 
       - name: Verify LFS pointers resolved
         run: |
