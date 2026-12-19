@@ -12,6 +12,8 @@
   --accent-border: rgba(200, 90, 30, 0.30);
   --accent-hover: #A64614;
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.10);
+  --logo-shadow: rgba(30, 31, 36, 0.18);
+  --logo-belly-tint: rgba(200, 90, 30, 0.18);
   --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-serif: 'Newsreader', 'Noto Serif SC', Georgia, 'Songti SC', serif;
   --font-mono: 'Maple Mono NF CN', 'Maple Mono CN', 'Maple Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -31,6 +33,8 @@ html[data-theme="dark"] {
   --accent-border: rgba(245, 158, 86, 0.32);
   --accent-hover: #FDBA74;
   --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --logo-shadow: rgba(0, 0, 0, 0.55);
+  --logo-belly-tint: rgba(245, 158, 86, 0.22);
 }
 
 * {
@@ -101,7 +105,96 @@ body {
 }
 
 .brand-link:hover {
-  color: var(--accent);
+  color: var(--text);
+}
+
+.brand-logo {
+  display: block;
+  overflow: visible;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-link:hover .brand-logo {
+  transform: translate(1px, -1.5px) rotate(-3.2deg) scale(1.06);
+}
+
+.brand-logo .logo-ink {
+  fill: currentColor;
+}
+
+.brand-logo .logo-accent {
+  fill: var(--accent);
+}
+
+.brand-logo .logo-belly-tint {
+  fill: var(--logo-belly-tint);
+}
+
+.brand-logo .logo-belly-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-logo .logo-shadow {
+  fill: var(--logo-shadow);
+  transform-origin: 32px 58px;
+  animation: j4-logo-shadow 5.4s ease-in-out infinite;
+}
+
+.brand-logo .logo-body {
+  transform-origin: 32px 32px;
+  animation: j4-logo-body 5.4s ease-in-out infinite;
+}
+
+.brand-logo .logo-wing-upper {
+  transform-origin: 29px 28px;
+  animation: j4-logo-wing-up 5.4s ease-in-out infinite;
+}
+
+.brand-logo .logo-wing-lower {
+  transform-origin: 35px 35px;
+  animation: j4-logo-wing-lo 5.4s ease-in-out infinite;
+}
+
+.brand-logo .logo-tail {
+  transform-origin: 26px 34px;
+  animation: j4-logo-tail 5.4s ease-in-out infinite;
+}
+
+@keyframes j4-logo-body {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(0.66px, -1.76px) rotate(-1.98deg); }
+}
+
+@keyframes j4-logo-wing-up {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3.08deg); }
+}
+
+@keyframes j4-logo-wing-lo {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3.08deg); }
+}
+
+@keyframes j4-logo-tail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+@keyframes j4-logo-shadow {
+  0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.72; }
+  50% { transform: scaleX(0.84) scaleY(0.82); opacity: 0.36; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo,
+  .brand-logo * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 .nav-links {
