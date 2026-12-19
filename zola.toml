@@ -31,8 +31,8 @@ animatix_sdk_url = "https://amx.j4ger.dev/runtime/amx-player.js"
 github = "https://github.com/j4ger"
 
 [extra.giscus]
-enabled = false
+enabled = true
 repo = "j4ger/blog"
-repo_id = ""
+repo_id = "R_kgDONDJQBA"
 category = "Announcements"
-category_id = ""
+category_id = "DIC_kwDONDJQBM4DN3G9"
