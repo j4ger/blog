@@ -39,6 +39,23 @@
     if (!saved) syncThemeUI(e.matches ? "dark" : "light");
   });
 
+  // Sync lazy-loaded Giscus iframe with saved Dark/Light preference on boot
+  let giscusBootSynced = false;
+  window.addEventListener("message", (event) => {
+    if (giscusBootSynced || event.origin !== "https://giscus.app") return;
+    if (event.data && typeof event.data === "object" && "giscus" in event.data) {
+      giscusBootSynced = true;
+      const cur = document.documentElement.dataset.theme || (mediaDark.matches ? "dark" : "light");
+      const frame = document.querySelector("iframe.giscus-frame");
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: cur === "dark" ? "dark_dimmed" : "light" } } },
+          "https://giscus.app"
+        );
+      }
+    }
+  });
+
   // 2. Archive Category Filter Pills (Writing Index)
   const filterBar = document.querySelector("[data-filter-bar]");
   if (filterBar) {
