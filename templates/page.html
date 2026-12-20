@@ -74,6 +74,13 @@
     {% if config.extra.giscus.enabled and config.extra.giscus.repo_id != "" %}
     {% set default_giscus_term = page.path | trim_start_matches(pat="/zh") | trim_start_matches(pat="/") | trim_end_matches(pat="/") %}
     <section class="comments-wrap" aria-label="Comments">
+      <div class="comments-divider" aria-hidden="true">
+        <span class="comments-divider-mark"></span>
+      </div>
+      <div class="comments-header">
+        <h2 class="comments-heading">{% if lang == 'zh' %}讨论{% else %}Discussion{% endif %}</h2>
+        <a class="comments-source" href="https://github.com/{{ config.extra.giscus.repo | safe }}/discussions" target="_blank" rel="noopener noreferrer">{% if lang == 'zh' %}GitHub Discussions 同步{% else %}via GitHub Discussions{% endif %}</a>
+      </div>
       <div class="giscus"></div>
       <script>
         (function () {
@@ -91,7 +98,7 @@
           s.setAttribute("data-reactions-enabled", "1");
           s.setAttribute("data-emit-metadata", "0");
           s.setAttribute("data-input-position", "top");
-          s.setAttribute("data-theme", "https://j4ger.dev/css/giscus-" + t + ".css?v=2");
+          s.setAttribute("data-theme", "https://j4ger.dev/css/giscus-" + t + ".css?v=3");
           s.setAttribute("data-lang", "{% if lang == 'zh' %}zh-CN{% else %}en{% endif %}");
           s.setAttribute("data-loading", "lazy");
           s.crossOrigin = "anonymous";
