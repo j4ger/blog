@@ -14,7 +14,7 @@
     const giscusFrame = document.querySelector("iframe.giscus-frame");
     if (giscusFrame && giscusFrame.contentWindow) {
       giscusFrame.contentWindow.postMessage(
-        { giscus: { setConfig: { theme: "https://j4ger.dev/css/giscus-" + theme + ".css" } } },
+        { giscus: { setConfig: { theme: "https://j4ger.dev/css/giscus-" + theme + ".css?v=2" } } },
         "https://giscus.app"
       );
     }
@@ -49,7 +49,7 @@
       const frame = document.querySelector("iframe.giscus-frame");
       if (frame && frame.contentWindow) {
         frame.contentWindow.postMessage(
-          { giscus: { setConfig: { theme: "https://j4ger.dev/css/giscus-" + cur + ".css" } } },
+          { giscus: { setConfig: { theme: "https://j4ger.dev/css/giscus-" + cur + ".css?v=2" } } },
           "https://giscus.app"
         );
       }
