@@ -66,7 +66,7 @@ main {
   --color-fg-muted: #9499a6;
   --color-fg-subtle: #636875;
 
-  --color-canvas-default: transparent;
+  --color-canvas-default: #14171d;
   --color-canvas-overlay: #181b22;
   --color-canvas-inset: #111318;
   --color-canvas-subtle: #181b22;
@@ -98,17 +98,29 @@ main {
   font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
 }
 
-main .gsc-comment-box,
-main .gsc-comment > .color-box-border-info,
-main .gsc-comment > div {
+main .gsc-comment-box:not(.gsc-comment-box-is-reply) {
   border-radius: 10px;
+  overflow: hidden;
+  background-color: #14171d;
+}
+
+main .gsc-comment-box-tabs {
+  border-radius: 10px 10px 0 0;
 }
 
 main .gsc-comment-box-textarea {
-  border-radius: 8px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
-main .gsc-comment-box-textarea:focus {
+main .gsc-comment-box-textarea-extras {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+main .gsc-comment-box-write:focus-within {
   border-color: #f59e56;
   box-shadow: 0 0 0 2px rgba(245, 158, 86, 0.16);
 }
