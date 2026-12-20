@@ -1,3 +1,12 @@
+/css/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /css/giscus-*.css
   Access-Control-Allow-Origin: https://giscus.app
   Cache-Control: public, max-age=3600
+
+/js/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

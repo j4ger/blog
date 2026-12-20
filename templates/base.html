@@ -20,7 +20,16 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="{{ get_url(path='css/fonts.css') }}" />
+  <!-- Preconnect & non-blocking bilingual web fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" />
+  </noscript>
   <link rel="stylesheet" href="{{ get_url(path='css/main.css') }}" />
 
   {% if page is defined and page.extra.math is defined and page.extra.math %}
