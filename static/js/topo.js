@@ -189,7 +189,7 @@
         ctx.stroke();
       });
 
-      if (!reducedMotion.matches) {
+      if (!reducedMotion.matches && !document.hidden) {
         animId = requestAnimationFrame(drawFrame);
       }
     }
@@ -203,6 +203,22 @@
     resizeTimer = setTimeout(startTopo, 180);
   });
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    } else if (!reducedMotion.matches) {
+      lastFrame = 0;
+      startTopo();
+    }
+  });
+
   window.j4TopoRedraw = startTopo;
-  startTopo();
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(startTopo, { timeout: 150 });
+  } else {
+    setTimeout(startTopo, 80);
+  }
 })();
