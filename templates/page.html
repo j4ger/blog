@@ -5,6 +5,7 @@
 {% block main_class %}{% if page.toc | length > 0 %} article-mode{% endif %}{% endblock main_class %}
 
 {% block content %}
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
 {% set has_toc = page.toc | length > 0 %}
 <div class="article-grid{% if has_toc %} with-toc{% endif %}">
   {% if has_toc %}
