@@ -29,6 +29,9 @@
     themeBtn.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       try { localStorage.setItem("j4-theme", next); } catch (e) {}
+      themeBtn.classList.remove("is-spinning");
+      void themeBtn.offsetWidth;
+      themeBtn.classList.add("is-spinning");
       syncThemeUI(next);
     });
   }
@@ -252,4 +255,27 @@
       else openSearch();
     }
   });
+  // Reading Progress Bar (article pages)
+  const progressBar = document.getElementById("read-progress");
+  if (progressBar) {
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable <= 120) {
+        progressBar.classList.remove("is-visible");
+        progressBar.style.transform = "scaleX(0)";
+        return;
+      }
+      const pct = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+      progressBar.classList.toggle("is-visible", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", () => {
+      if (!rafId) rafId = requestAnimationFrame(updateProgress);
+    }, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+  }
 })();
