@@ -20,15 +20,12 @@
     })();
   </script>
 
-  <!-- Preconnect & non-blocking bilingual web fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Self-hosted Latin fonts + China-friendly Zeoseven CJK serif (Maple Mono CN lazy-loaded on code pages) -->
+  <link rel="preload" href="{{ get_url(path='fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/285/main/result.css" media="print" onload="this.media='all'" />
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fontsapi.zeoseven.com/442/main/result.css" />
+    <link rel="stylesheet" href="https://fontsapi.zeoseven.com/285/main/result.css" />
   </noscript>
   <link rel="stylesheet" href="{{ get_url(path='css/main.css') }}" />
 
@@ -42,7 +39,7 @@
       }
     };
   </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/startup.js"></script>
+  <script defer src="https://s4.zstatic.net/ajax/libs/mathjax/3.2.2/es5/startup.js"></script>
   {% endif %}
 
   {% if page is defined and page.extra.animatix is defined and page.extra.animatix %}

@@ -83,6 +83,9 @@
         <a class="comments-source" href="https://github.com/{{ config.extra.giscus.repo | safe }}/discussions" target="_blank" rel="noopener noreferrer">{% if lang == 'zh' %}GitHub Discussions 同步{% else %}via GitHub Discussions{% endif %}</a>
       </div>
       <div class="giscus"></div>
+      <p class="giscus-fallback" id="giscus-fallback" hidden>
+        {% if lang == 'zh' %}评论区（Giscus）加载较慢或当前网络无法直连 GitHub，可直接前往 <a href="https://github.com/{{ config.extra.giscus.repo | safe }}/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a> 参与讨论。{% else %}Comments (Giscus) could not load in this network. You can join the thread directly on <a href="https://github.com/{{ config.extra.giscus.repo | safe }}/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.{% endif %}
+      </p>
       <script>
         (function () {
           var t = document.documentElement.dataset.theme ||
