@@ -1,4 +1,4 @@
-/*! j4ger.dev — Giscus Custom Theme: Quiet Ink + Terracotta Spark (Dark Slate) */
+/*! j4ger.dev — Giscus Custom Theme: Quiet Ink + Terracotta Spark (Dark Slate, Blended) */
 
 main {
   --color-prettylights-syntax-comment: #768390;
@@ -32,48 +32,48 @@ main {
   --color-prettylights-syntax-sublimelinter-gutter-mark: #636875;
   --color-prettylights-syntax-constant-other-reference-link: #f59e56;
 
-  --color-btn-text: #e5e7eb;
+  --color-btn-text: #d1d5db;
   --color-btn-bg: transparent;
-  --color-btn-border: rgba(255, 255, 255, 0.12);
+  --color-btn-border: rgba(255, 255, 255, 0.10);
   --color-btn-shadow: 0 0 transparent;
   --color-btn-inset-shadow: 0 0 transparent;
-  --color-btn-hover-bg: #181b22;
-  --color-btn-hover-border: rgba(255, 255, 255, 0.22);
-  --color-btn-active-bg: #20242e;
-  --color-btn-active-border: rgba(255, 255, 255, 0.24);
-  --color-btn-selected-bg: #181b22;
+  --color-btn-hover-bg: rgba(255, 255, 255, 0.05);
+  --color-btn-hover-border: rgba(255, 255, 255, 0.20);
+  --color-btn-active-bg: rgba(255, 255, 255, 0.08);
+  --color-btn-active-border: rgba(255, 255, 255, 0.22);
+  --color-btn-selected-bg: rgba(255, 255, 255, 0.06);
 
-  /* Quiet Ink primary CTA */
-  --color-btn-primary-text: #111318;
-  --color-btn-primary-bg: #e5e7eb;
-  --color-btn-primary-border: transparent;
+  /* Quiet tonal ink CTA */
+  --color-btn-primary-text: #e5e7eb;
+  --color-btn-primary-bg: rgba(255, 255, 255, 0.07);
+  --color-btn-primary-border: rgba(255, 255, 255, 0.14);
   --color-btn-primary-shadow: 0 0 transparent;
   --color-btn-primary-inset-shadow: 0 0 transparent;
-  --color-btn-primary-hover-bg: #ffffff;
-  --color-btn-primary-hover-border: transparent;
-  --color-btn-primary-selected-bg: #e5e7eb;
+  --color-btn-primary-hover-bg: rgba(255, 255, 255, 0.13);
+  --color-btn-primary-hover-border: rgba(245, 158, 86, 0.45);
+  --color-btn-primary-selected-bg: rgba(255, 255, 255, 0.12);
   --color-btn-primary-selected-shadow: 0 0 transparent;
-  --color-btn-primary-disabled-text: rgba(17, 19, 24, 0.65);
-  --color-btn-primary-disabled-bg: rgba(229, 231, 235, 0.45);
-  --color-btn-primary-disabled-border: transparent;
+  --color-btn-primary-disabled-text: rgba(229, 231, 235, 0.40);
+  --color-btn-primary-disabled-bg: rgba(255, 255, 255, 0.04);
+  --color-btn-primary-disabled-border: rgba(255, 255, 255, 0.07);
 
-  --color-action-list-item-default-hover-bg: rgba(255, 255, 255, 0.06);
-  --color-segmented-control-bg: rgba(255, 255, 255, 0.04);
-  --color-segmented-control-button-bg: #181b22;
-  --color-segmented-control-button-selected-border: rgba(255, 255, 255, 0.18);
+  --color-action-list-item-default-hover-bg: rgba(255, 255, 255, 0.05);
+  --color-segmented-control-bg: rgba(255, 255, 255, 0.03);
+  --color-segmented-control-button-bg: rgba(255, 255, 255, 0.08);
+  --color-segmented-control-button-selected-border: rgba(255, 255, 255, 0.14);
 
   --color-fg-default: #e5e7eb;
   --color-fg-muted: #9499a6;
   --color-fg-subtle: #636875;
 
-  --color-canvas-default: #14171d;
+  --color-canvas-default: transparent;
   --color-canvas-overlay: #181b22;
-  --color-canvas-inset: #111318;
-  --color-canvas-subtle: #181b22;
+  --color-canvas-inset: rgba(255, 255, 255, 0.025);
+  --color-canvas-subtle: rgba(255, 255, 255, 0.03);
 
-  --color-border-default: rgba(255, 255, 255, 0.10);
-  --color-border-muted: rgba(255, 255, 255, 0.07);
-  --color-neutral-muted: rgba(255, 255, 255, 0.07);
+  --color-border-default: rgba(255, 255, 255, 0.09);
+  --color-border-muted: rgba(255, 255, 255, 0.06);
+  --color-neutral-muted: rgba(255, 255, 255, 0.06);
 
   /* Terracotta Spark accent */
   --color-accent-fg: #f59e56;
@@ -90,7 +90,7 @@ main {
   --color-danger-subtle: rgba(229, 83, 75, 0.1);
   --color-primer-shadow-inset: 0 0 transparent;
 
-  --color-social-reaction-bg-hover: #181b22;
+  --color-social-reaction-bg-hover: rgba(255, 255, 255, 0.06);
   --color-social-reaction-bg-reacted-hover: rgba(245, 158, 86, 0.20);
 }
 
@@ -98,31 +98,110 @@ main {
   font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
 }
 
+/* Flattened, borderless composer shell */
 main .gsc-comment-box:not(.gsc-comment-box-is-reply) {
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #14171d;
+  border: none;
+  background: transparent;
+  border-radius: 0;
 }
 
 main .gsc-comment-box-tabs {
-  border-radius: 10px 10px 0 0;
+  background: transparent;
+  border-bottom: 1px solid var(--color-border-muted);
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+main .gsc-comment-box-tabs > div:first-child {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+}
+
+main .gsc-comment-box-tabs button {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 6px 2px !important;
+  margin: 0 0 -1px 0 !important;
+  color: var(--color-fg-muted);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+main .gsc-comment-box-tabs button:hover {
+  color: var(--color-fg-default);
+}
+
+main .gsc-comment-box-tabs button.color-bg-default {
+  color: var(--color-fg-default);
+  border-bottom-color: var(--color-accent-fg) !important;
+}
+
+/* Dim Markdown toolbar until hovered or focused */
+main .gsc-comment-box-md-toolbar {
+  margin: 0 0 4px 0;
+  opacity: 0.35;
+  transition: opacity 0.18s ease;
+}
+
+main .gsc-comment-box:focus-within .gsc-comment-box-md-toolbar,
+main .gsc-comment-box-md-toolbar:hover {
+  opacity: 0.9;
+}
+
+main .gsc-comment-box-main {
+  margin: 0;
+}
+
+main .gsc-comment-box-write {
+  border-radius: 8px;
 }
 
 main .gsc-comment-box-textarea {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: var(--color-border-default);
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
+  padding: 12px 14px;
 }
 
 main .gsc-comment-box-textarea-extras {
+  background: rgba(255, 255, 255, 0.018);
+  border-color: var(--color-border-default);
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
+  opacity: 0.5;
+  transition: opacity 0.18s ease;
+}
+
+main .gsc-comment-box-write:focus-within .gsc-comment-box-textarea-extras {
+  opacity: 0.9;
 }
 
 main .gsc-comment-box-write:focus-within {
-  border-color: #f59e56;
-  box-shadow: 0 0 0 2px rgba(245, 158, 86, 0.16);
+  border-color: var(--color-accent-fg);
+  box-shadow: 0 0 0 1px rgba(245, 158, 86, 0.35);
+}
+
+main .gsc-comment-box-bottom {
+  margin: 10px 0 0 0;
+}
+
+main .gsc-comment-box-buttons .btn-primary {
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Comment cards stay crisp & subtle */
+main .gsc-comment > div {
+  border-radius: 10px;
+  background-color: rgba(24, 27, 34, 0.65);
 }
 
 main .gsc-social-reaction-summary-item {
