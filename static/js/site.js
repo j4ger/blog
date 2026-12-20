@@ -42,12 +42,46 @@
     if (!saved) syncThemeUI(e.matches ? "dark" : "light");
   });
 
-  // Sync lazy-loaded Giscus iframe with saved Dark/Light preference on boot
+  // 1b. Lazily load Maple Mono CN only on pages that actually contain code
+  if (document.querySelector("pre, code")) {
+    const monoLink = document.createElement("link");
+    monoLink.rel = "stylesheet";
+    monoLink.href = "https://fontsapi.zeoseven.com/442/main/result.css";
+    document.head.appendChild(monoLink);
+  }
+
+  // Sync lazy-loaded Giscus iframe with saved Dark/Light preference on boot + graceful timeout fallback
   let giscusBootSynced = false;
+  let giscusFallbackTimer = null;
+  const giscusFallback = document.getElementById("giscus-fallback");
+  const commentsWrap = document.querySelector(".comments-wrap");
+
+  if (giscusFallback && commentsWrap) {
+    const startFallbackTimer = () => {
+      if (giscusBootSynced || giscusFallbackTimer) return;
+      giscusFallbackTimer = setTimeout(() => {
+        if (!giscusBootSynced) giscusFallback.hidden = false;
+      }, 5000);
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          startFallbackTimer();
+          io.disconnect();
+        }
+      }, { rootMargin: "300px 0px" });
+      io.observe(commentsWrap);
+    } else {
+      startFallbackTimer();
+    }
+  }
+
   window.addEventListener("message", (event) => {
     if (giscusBootSynced || event.origin !== "https://giscus.app") return;
     if (event.data && typeof event.data === "object" && "giscus" in event.data) {
       giscusBootSynced = true;
+      if (giscusFallbackTimer) clearTimeout(giscusFallbackTimer);
+      if (giscusFallback) giscusFallback.hidden = true;
       const cur = document.documentElement.dataset.theme || (mediaDark.matches ? "dark" : "light");
       const frame = document.querySelector("iframe.giscus-frame");
       if (frame && frame.contentWindow) {
@@ -118,8 +152,12 @@
     btn.addEventListener("click", () => {
       const text = pre.innerText;
       navigator.clipboard?.writeText(text).then(() => {
-        btn.textContent = "Copied";
-        setTimeout(() => (btn.textContent = "Copy"), 1400);
+        btn.textContent = "Copied ✓";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("is-copied");
+        }, 1500);
       });
     });
     shell.appendChild(btn);
