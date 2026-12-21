@@ -133,7 +133,7 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  filter: blur(2.2px);
+  filter: blur(0.6px);
   mask-image: radial-gradient(ellipse 55% 76% at 50% 48%, transparent 27%, rgba(0, 0, 0, 0.68) 65%, black 79%);
   -webkit-mask-image: radial-gradient(ellipse 55% 76% at 50% 48%, transparent 27%, rgba(0, 0, 0, 0.68) 65%, black 79%);
 }
@@ -175,11 +175,12 @@ body {
 .brand-logo {
   display: block;
   overflow: visible;
+  transform: rotate(var(--jaeger-bank, 0deg));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brand-link:hover .brand-logo {
-  transform: translate(1px, -1.5px) rotate(-3.2deg) scale(1.06);
+  transform: translate(1px, -1.5px) rotate(calc(var(--jaeger-bank, 0deg) - 3.2deg)) scale(1.06);
 }
 
 .brand-logo .logo-ink {
