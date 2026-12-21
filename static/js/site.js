@@ -138,6 +138,15 @@
     onScroll();
   }
 
+  // 3b. Responsive Table Scroll Wrappers
+  document.querySelectorAll(".article-body table").forEach((table) => {
+    if (table.parentElement?.classList.contains("table-scroll")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "table-scroll";
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
   // 4. Code Block Copy Buttons
   document.querySelectorAll(".article-body pre").forEach((pre) => {
     const shell = document.createElement("div");
