@@ -19,8 +19,9 @@
     aerialHaze: 0.20,
     dashedCoast: true,
     tint: 0.65,
-    cols: 68,
-    rows: 42,
+    cellPx: 22,
+    maxCols: 96,
+    maxRows: 60,
     indexSeed: 104
   };
 
@@ -109,8 +110,11 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const pal = getPalette();
-    const dx = w / CONFIG.cols;
-    const dy = h / CONFIG.rows;
+    const targetCell = Math.max(CONFIG.cellPx, Math.ceil(w / CONFIG.maxCols), Math.ceil(h / CONFIG.maxRows));
+    const cols = Math.max(20, Math.ceil(w / targetCell));
+    const rows = Math.max(16, Math.ceil(h / targetCell));
+    const dx = w / cols;
+    const dy = h / rows;
     const seedOff = getActiveSeed() * 17.31;
     const scale = 0.0022;
     const stepX = dx * scale;
@@ -247,8 +251,8 @@
       const baseRow = Math.floor(trackY / stepY);
       const offX = ((trackX / stepX) - baseCol) * dx;
       const offY = ((trackY / stepY) - baseRow) * dy;
-      const sampleCols = CONFIG.cols + 1;
-      const sampleRows = CONFIG.rows + 1;
+      const sampleCols = cols + 1;
+      const sampleRows = rows + 1;
       const driftX = CONFIG.warpBreath > 0 ? Math.sin(breathPhase * 0.37) * 0.18 + breathPhase * 0.045 : 0;
       const driftY = CONFIG.warpBreath > 0 ? Math.cos(breathPhase * 0.29) * 0.15 - breathPhase * 0.025 : 0;
 
